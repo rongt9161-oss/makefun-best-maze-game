@@ -12,12 +12,12 @@ const TILE = 58;
 const HUD_HEIGHT = 64;
 
 const PALETTE = {
-  abyss: '#0a0e26',
-  wallFace: '#39437e',
-  wallTop: '#5a6ab5',
-  wallEdge: '#8b9bdb',
-  floorA: '#262e5e',
-  floorB: '#202753',
+  abyss: '#161c42',
+  wallFace: '#4c5cab',
+  wallTop: '#7a8ede',
+  wallEdge: '#b6c4f4',
+  floorA: '#3d4a86',
+  floorB: '#354278',
   floorExplored: '#232a55',
   gold: '#ffc940',
   brass: '#e8b860',
@@ -104,7 +104,7 @@ export class Renderer {
         if (!world.explored[at]) {
           // Unexplored stone: a whisper of grid so the dark has texture,
           // but no hint of where the corridors run.
-          ctx.fillStyle = (tx + ty) % 2 === 0 ? '#0d1230' : '#0b1029';
+          ctx.fillStyle = (tx + ty) % 2 === 0 ? '#232c5c' : '#1f2852';
           ctx.fillRect(x, y, TILE, TILE);
           continue;
         }
@@ -186,7 +186,6 @@ export class Renderer {
   }
 
   drawKey(world, key, now) {
-    if (!world.explored[key.y * world.map.width + key.x]) return;
     const ctx = this.ctx;
     const { x, y } = this.tileToScreen(key.x, key.y);
     const cx = x + TILE / 2;
@@ -212,7 +211,6 @@ export class Renderer {
   }
 
   drawFlask(world, flask, now) {
-    if (!world.explored[flask.y * world.map.width + flask.x]) return;
     const ctx = this.ctx;
     const { x, y } = this.tileToScreen(flask.x, flask.y);
     const cx = x + TILE / 2;
@@ -287,8 +285,8 @@ export class Renderer {
     const radius = world.lanternRadius() * TILE * flicker;
     const dark = ctx.createRadialGradient(cx, cy, radius * 0.32, cx, cy, radius);
     dark.addColorStop(0, 'rgba(4,6,20,0)');
-    dark.addColorStop(0.62, 'rgba(4,6,20,0.16)');
-    dark.addColorStop(1, 'rgba(3,4,16,0.58)');
+    dark.addColorStop(0.62, 'rgba(4,6,20,0.07)');
+    dark.addColorStop(1, 'rgba(3,4,16,0.32)');
     ctx.fillStyle = dark;
     ctx.fillRect(0, HUD_HEIGHT, VIEW_WIDTH, this.viewHeight - HUD_HEIGHT);
     // Warm heart of the light
@@ -414,7 +412,7 @@ export class Renderer {
     const ctx = this.ctx;
     const x = (VIEW_WIDTH - width) / 2;
     const y = (this.viewHeight - height) / 2 + 30;
-    ctx.fillStyle = 'rgba(8,10,28,0.80)';
+    ctx.fillStyle = 'rgba(8,10,28,0.58)';
     ctx.strokeStyle = PALETTE.brass;
     ctx.lineWidth = 2.5;
     roundRect(ctx, x, y, width, height, 18);
@@ -427,26 +425,26 @@ export class Renderer {
     const ctx = this.ctx;
     ctx.fillStyle = 'rgba(5,7,22,0.22)';
     ctx.fillRect(0, HUD_HEIGHT, VIEW_WIDTH, this.viewHeight - HUD_HEIGHT);
-    const { y } = this.panel(720, 430);
+    const { y } = this.panel(660, 348);
     ctx.textAlign = 'center';
     ctx.fillStyle = PALETTE.gold;
-    ctx.font = 'bold 74px Georgia, serif';
-    ctx.fillText('LANTERN', VIEW_WIDTH / 2, y + 104);
-    ctx.fillText('LABYRINTH', VIEW_WIDTH / 2, y + 182);
+    ctx.font = 'bold 58px Georgia, serif';
+    ctx.fillText('LANTERN', VIEW_WIDTH / 2, y + 78);
+    ctx.fillText('LABYRINTH', VIEW_WIDTH / 2, y + 140);
     ctx.fillStyle = PALETTE.parchment;
-    ctx.font = '25px Georgia, serif';
-    ctx.fillText('Find the brass key · open the locked gate · reach the EXIT', VIEW_WIDTH / 2, y + 238);
-    ctx.font = '22px Georgia, serif';
-    ctx.fillStyle = '#b9c2e4';
-    ctx.fillText('Your lantern lights only a ring of stone — the map fills as you explore.', VIEW_WIDTH / 2, y + 282);
-    ctx.fillText('Oil burns down and the clock never stops. Dead ends cost time.', VIEW_WIDTH / 2, y + 316);
-    const blink = 0.65 + 0.35 * Math.sin(now / 340);
+    ctx.font = '24px Georgia, serif';
+    ctx.fillText('Find the brass key · open the locked gate · reach the EXIT', VIEW_WIDTH / 2, y + 188);
+    ctx.font = '21px Georgia, serif';
+    ctx.fillStyle = '#cdd6f2';
+    ctx.fillText('Your lantern lights only a ring of stone — the map fills as you explore.', VIEW_WIDTH / 2, y + 226);
+    ctx.fillText('Oil burns down and the clock never stops. Dead ends cost time.', VIEW_WIDTH / 2, y + 256);
+    const blink = 0.75 + 0.25 * Math.sin(now / 340);
     ctx.fillStyle = `rgba(255,217,112,${blink})`;
-    ctx.font = 'bold 27px Georgia, serif';
-    ctx.fillText('Press ENTER or click to enter the dark', VIEW_WIDTH / 2, y + 376);
-    ctx.fillStyle = '#8f9bb8';
-    ctx.font = '19px Georgia, serif';
-    ctx.fillText('Move: WASD / arrows / click · Dash: hold Shift', VIEW_WIDTH / 2, y + 408);
+    ctx.font = 'bold 26px Georgia, serif';
+    ctx.fillText('Press ENTER or click to enter the dark', VIEW_WIDTH / 2, y + 302);
+    ctx.fillStyle = '#aeb9d8';
+    ctx.font = '18px Georgia, serif';
+    ctx.fillText('Move: WASD / arrows / click · Dash: hold Shift', VIEW_WIDTH / 2, y + 330);
   }
 
   drawClear(world) {
